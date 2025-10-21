@@ -1,0 +1,1909 @@
+// Comprehensive Mock Data for GoApace Demo System
+// API-Ready Data Structures for Production Integration
+
+export interface Pharmacy {
+  id: string;
+  name: string;
+  registrationNumber: string;
+  country: 'Zimbabwe' | 'Zambia' | 'Namibia';
+  city: string;
+  address: string;
+  coordinates: { lat: number; lng: number };
+  contactPersons: ContactPerson[];
+  phone: string;
+  email: string;
+  status: 'active' | 'pending' | 'suspended';
+  stockOrderingFrequency: 'weekly' | 'monthly' | 'quarterly';
+  creditLimit: number;
+  totalOrders: number;
+  lastOrderDate: string;
+  createdBy: string;
+  createdAt: string;
+  approvedBy?: string;
+  approvedAt?: string;
+  stockLevels: { [productId: string]: number };
+  reorderThresholds: { [productId: string]: number };
+}
+
+export interface ContactPerson {
+  id: string;
+  name: string;
+  role: string;
+  phone: string;
+  email: string;
+  isPrimary: boolean;
+}
+
+export interface Product {
+  id: string;
+  name: string;
+  genericName: string;
+  manufacturer: string;
+  category: string;
+  strength: string;
+  formulation: string;
+  packageSize: string;
+  batchNumber: string;
+  expiryDate: string;
+  imageUrl: string;
+  warehouseLocation: string;
+  currentStock: number;
+  reservedStock: number;
+  availableStock: number;
+  reorderLevel: number;
+  maxStock: number;
+  costPrice: number;
+  sellingPrice: number;
+  currency: string;
+  isControlled: boolean;
+  requiresPrescription: boolean;
+  storageConditions: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface Order {
+  id: string;
+  orderNumber: string;
+  pharmacyId: string;
+  pharmacyName: string;
+  wholesalerId: string;
+  salesRepId?: string;
+  items: OrderItem[];
+  subtotal: number;
+  taxAmount: number;
+  shippingCost: number;
+  totalAmount: number;
+  currency: string;
+  status: 'pending' | 'confirmed' | 'processing' | 'shipped' | 'delivered' | 'cancelled';
+  orderDate: string;
+  expectedDelivery: string;
+  actualDelivery?: string;
+  shippingAddress: string;
+  billingAddress: string;
+  paymentMethod: string;
+  paymentStatus: 'pending' | 'paid' | 'failed' | 'refunded';
+  notes: string;
+  priority: 'low' | 'medium' | 'high' | 'urgent';
+}
+
+export interface OrderItem {
+  id: string;
+  productId: string;
+  productName: string;
+  quantity: number;
+  unitPrice: number;
+  totalPrice: number;
+  discount: number;
+  batchNumber: string;
+  expiryDate: string;
+}
+
+export interface Advertisement {
+  id: string;
+  title: string;
+  description: string;
+  productId: string;
+  productName: string;
+  targetCountries: string[];
+  targetPharmacies: string[];
+  promotionType: 'discount' | 'featured' | 'new_product' | 'bulk_deal';
+  discountPercentage?: number;
+  startDate: string;
+  endDate: string;
+  budget: number;
+  spent: number;
+  impressions: number;
+  clicks: number;
+  conversions: number;
+  status: 'draft' | 'active' | 'paused' | 'completed' | 'cancelled';
+  createdBy: string;
+  createdAt: string;
+  imageUrl: string;
+  placement: 'pharmacy_dashboard' | 'system_banner' | 'product_listing' | 'email';
+}
+
+export interface PendingApproval {
+  id: string;
+  type: 'pharmacy_registration' | 'pharmacy_update' | 'product_addition';
+  entityId: string;
+  requestedBy: string;
+  requestedAt: string;
+  status: 'pending' | 'approved' | 'rejected';
+  data: any;
+  notes?: string;
+  reviewedBy?: string;
+  reviewedAt?: string;
+}
+
+export interface SalesRepPerformance {
+  id: string;
+  salesRepId: string;
+  salesRepName: string;
+  period: string;
+  totalSales: number;
+  ordersProcessed: number;
+  pharmaciesManaged: number;
+  newPharmaciesAdded: number;
+  averageOrderValue: number;
+  conversionRate: number;
+  customerSatisfaction: number;
+  territory: string;
+  targets: {
+    salesTarget: number;
+    ordersTarget: number;
+    newPharmaciesTarget: number;
+  };
+  achievements: {
+    salesAchievement: number;
+    ordersAchievement: number;
+    newPharmaciesAchievement: number;
+  };
+}
+
+// Zimbabwe Pharmacies (20)
+const zimbabwePharmacies: Pharmacy[] = [
+  {
+    id: 'ZW001',
+    name: 'Harare Central Pharmacy',
+    registrationNumber: 'ZW-PHM-001',
+    country: 'Zimbabwe',
+    city: 'Harare',
+    address: '123 Samora Machel Avenue, Harare CBD',
+    coordinates: { lat: -17.8216, lng: 31.0492 },
+    contactPersons: [
+      { id: 'cp001', name: 'Dr. Tendai Mukamuri', role: 'Pharmacist Manager', phone: '+263712345001', email: 'tendai@hararecentral.co.zw', isPrimary: true },
+      { id: 'cp002', name: 'Grace Sibanda', role: 'Assistant Pharmacist', phone: '+263712345002', email: 'grace@hararecentral.co.zw', isPrimary: false }
+    ],
+    phone: '+263712345001',
+    email: 'info@hararecentral.co.zw',
+    status: 'active',
+    stockOrderingFrequency: 'weekly',
+    creditLimit: 50000,
+    totalOrders: 245,
+    lastOrderDate: '2025-06-25',
+    createdBy: 'admin001',
+    createdAt: '2024-01-15',
+    approvedBy: 'admin001',
+    approvedAt: '2024-01-15',
+    stockLevels: {},
+    reorderThresholds: {}
+  },
+  {
+    id: 'ZW002',
+    name: 'Bulawayo Medical Pharmacy',
+    registrationNumber: 'ZW-PHM-002',
+    country: 'Zimbabwe',
+    city: 'Bulawayo',
+    address: '456 Joshua Nkomo Street, Bulawayo',
+    coordinates: { lat: -20.1569, lng: 28.5713 },
+    contactPersons: [
+      { id: 'cp003', name: 'Dr. Nomsa Dube', role: 'Chief Pharmacist', phone: '+263712345003', email: 'nomsa@bulmed.co.zw', isPrimary: true }
+    ],
+    phone: '+263712345003',
+    email: 'orders@bulmed.co.zw',
+    status: 'active',
+    stockOrderingFrequency: 'monthly',
+    creditLimit: 35000,
+    totalOrders: 189,
+    lastOrderDate: '2025-06-20',
+    createdBy: 'sales001',
+    createdAt: '2024-02-10',
+    approvedBy: 'admin001',
+    approvedAt: '2024-02-11',
+    stockLevels: {},
+    reorderThresholds: {}
+  },
+  {
+    id: 'ZW003',
+    name: 'Chitungwiza Community Pharmacy',
+    registrationNumber: 'ZW-PHM-003',
+    country: 'Zimbabwe',
+    city: 'Chitungwiza',
+    address: '789 Seke Road, Chitungwiza',
+    coordinates: { lat: -18.0186, lng: 31.0836 },
+    contactPersons: [
+      { id: 'cp004', name: 'Mr. Blessing Chikwanha', role: 'Pharmacy Manager', phone: '+263712345004', email: 'blessing@chitpharm.co.zw', isPrimary: true }
+    ],
+    phone: '+263712345004',
+    email: 'info@chitpharm.co.zw',
+    status: 'active',
+    stockOrderingFrequency: 'weekly',
+    creditLimit: 25000,
+    totalOrders: 156,
+    lastOrderDate: '2025-06-26',
+    createdBy: 'sales002',
+    createdAt: '2024-03-20',
+    approvedBy: 'admin001',
+    approvedAt: '2024-03-21',
+    stockLevels: {},
+    reorderThresholds: {}
+  },
+  // Add more Zimbabwe pharmacies...
+  {
+    id: 'ZW004',
+    name: 'Mutare Provincial Pharmacy',
+    registrationNumber: 'ZW-PHM-004',
+    country: 'Zimbabwe',
+    city: 'Mutare',
+    address: '321 Herbert Chitepo Street, Mutare',
+    coordinates: { lat: -18.9707, lng: 32.6473 },
+    contactPersons: [
+      { id: 'cp005', name: 'Dr. Patricia Nyamande', role: 'Senior Pharmacist', phone: '+263712345005', email: 'patricia@mutarepharm.co.zw', isPrimary: true }
+    ],
+    phone: '+263712345005',
+    email: 'orders@mutarepharm.co.zw',
+    status: 'active',
+    stockOrderingFrequency: 'monthly',
+    creditLimit: 30000,
+    totalOrders: 203,
+    lastOrderDate: '2025-06-22',
+    createdBy: 'admin001',
+    createdAt: '2024-01-25',
+    approvedBy: 'admin001',
+    approvedAt: '2024-01-25',
+    stockLevels: {},
+    reorderThresholds: {}
+  },
+  {
+    id: 'ZW005',
+    name: 'Gweru Central Dispensary',
+    registrationNumber: 'ZW-PHM-005',
+    country: 'Zimbabwe',
+    city: 'Gweru',
+    address: '654 Robert Mugabe Way, Gweru',
+    coordinates: { lat: -19.4500, lng: 29.8167 },
+    contactPersons: [
+      { id: 'cp006', name: 'Mr. Takudzwa Moyo', role: 'Pharmacist', phone: '+263712345006', email: 'takudzwa@gweruchem.co.zw', isPrimary: true }
+    ],
+    phone: '+263712345006',
+    email: 'dispensary@gweruchem.co.zw',
+    status: 'active',
+    stockOrderingFrequency: 'weekly',
+    creditLimit: 28000,
+    totalOrders: 178,
+    lastOrderDate: '2025-06-24',
+    createdBy: 'sales001',
+    createdAt: '2024-04-15',
+    approvedBy: 'admin001',
+    approvedAt: '2024-04-16',
+    stockLevels: {},
+    reorderThresholds: {}
+  },
+  // Additional Zimbabwe pharmacies (6-20)
+  {
+    id: 'ZW006',
+    name: 'Masvingo Regional Pharmacy',
+    registrationNumber: 'ZW-PHM-006',
+    country: 'Zimbabwe',
+    city: 'Masvingo',
+    address: '987 Hughes Street, Masvingo',
+    coordinates: { lat: -20.0636, lng: 30.8956 },
+    contactPersons: [
+      { id: 'cp007', name: 'Dr. Rutendo Makoni', role: 'Pharmacist', phone: '+263712345007', email: 'rutendo@masvingoregional.co.zw', isPrimary: true }
+    ],
+    phone: '+263712345007',
+    email: 'pharmacy@masvingoregional.co.zw',
+    status: 'active',
+    stockOrderingFrequency: 'monthly',
+    creditLimit: 22000,
+    totalOrders: 134,
+    lastOrderDate: '2025-06-21',
+    createdBy: 'sales002',
+    createdAt: '2024-05-10',
+    approvedBy: 'admin001',
+    approvedAt: '2024-05-11',
+    stockLevels: {},
+    reorderThresholds: {}
+  },
+  {
+    id: 'ZW007',
+    name: 'Kadoma Mining Health Pharmacy',
+    registrationNumber: 'ZW-PHM-007',
+    country: 'Zimbabwe',
+    city: 'Kadoma',
+    address: '112 Cam Motor Avenue, Kadoma',
+    coordinates: { lat: -18.3328, lng: 29.9154 },
+    contactPersons: [
+      { id: 'cp008', name: 'Mr. Fortunate Zvobgo', role: 'Pharmacy Manager', phone: '+263712345008', email: 'fortunate@kadomamining.co.zw', isPrimary: true }
+    ],
+    phone: '+263712345008',
+    email: 'health@kadomamining.co.zw',
+    status: 'active',
+    stockOrderingFrequency: 'weekly',
+    creditLimit: 33000,
+    totalOrders: 167,
+    lastOrderDate: '2025-06-25',
+    createdBy: 'sales001',
+    createdAt: '2024-06-01',
+    approvedBy: 'admin001',
+    approvedAt: '2024-06-02',
+    stockLevels: {},
+    reorderThresholds: {}
+  },
+  {
+    id: 'ZW008',
+    name: 'Kwekwe District Pharmacy',
+    registrationNumber: 'ZW-PHM-008',
+    country: 'Zimbabwe',
+    city: 'Kwekwe',
+    address: '445 Fourth Street, Kwekwe',
+    coordinates: { lat: -18.9218, lng: 29.8186 },
+    contactPersons: [
+      { id: 'cp009', name: 'Dr. Chipo Mahachi', role: 'Chief Pharmacist', phone: '+263712345009', email: 'chipo@kwekwedistrict.co.zw', isPrimary: true }
+    ],
+    phone: '+263712345009',
+    email: 'district@kwekwedistrict.co.zw',
+    status: 'active',
+    stockOrderingFrequency: 'monthly',
+    creditLimit: 27000,
+    totalOrders: 145,
+    lastOrderDate: '2025-06-19',
+    createdBy: 'admin001',
+    createdAt: '2024-07-15',
+    approvedBy: 'admin001',
+    approvedAt: '2024-07-15',
+    stockLevels: {},
+    reorderThresholds: {}
+  },
+  {
+    id: 'ZW009',
+    name: 'Norton Wellness Pharmacy',
+    registrationNumber: 'ZW-PHM-009',
+    country: 'Zimbabwe',
+    city: 'Norton',
+    address: '234 Norton Road, Norton',
+    coordinates: { lat: -17.8833, lng: 30.7000 },
+    contactPersons: [
+      { id: 'cp010', name: 'Mrs. Violet Mpofu', role: 'Pharmacy Owner', phone: '+263712345010', email: 'violet@nortonwellness.co.zw', isPrimary: true }
+    ],
+    phone: '+263712345010',
+    email: 'wellness@nortonwellness.co.zw',
+    status: 'active',
+    stockOrderingFrequency: 'weekly',
+    creditLimit: 19000,
+    totalOrders: 98,
+    lastOrderDate: '2025-06-26',
+    createdBy: 'sales002',
+    createdAt: '2024-08-20',
+    approvedBy: 'admin001',
+    approvedAt: '2024-08-21',
+    stockLevels: {},
+    reorderThresholds: {}
+  },
+  {
+    id: 'ZW010',
+    name: 'Chegutu Community Pharmacy',
+    registrationNumber: 'ZW-PHM-010',
+    country: 'Zimbabwe',
+    city: 'Chegutu',
+    address: '567 Main Street, Chegutu',
+    coordinates: { lat: -18.1167, lng: 30.1333 },
+    contactPersons: [
+      { id: 'cp011', name: 'Mr. Brian Chigumba', role: 'Pharmacist', phone: '+263712345011', email: 'brian@chegutucommunity.co.zw', isPrimary: true }
+    ],
+    phone: '+263712345011',
+    email: 'community@chegutucommunity.co.zw',
+    status: 'active',
+    stockOrderingFrequency: 'monthly',
+    creditLimit: 24000,
+    totalOrders: 112,
+    lastOrderDate: '2025-06-23',
+    createdBy: 'sales001',
+    createdAt: '2024-09-05',
+    approvedBy: 'admin001',
+    approvedAt: '2024-09-06',
+    stockLevels: {},
+    reorderThresholds: {}
+  },
+  {
+    id: 'ZW011',
+    name: 'Bindura University Pharmacy',
+    registrationNumber: 'ZW-PHM-011',
+    country: 'Zimbabwe',
+    city: 'Bindura',
+    address: '890 University Road, Bindura',
+    coordinates: { lat: -17.3019, lng: 31.3275 },
+    contactPersons: [
+      { id: 'cp012', name: 'Dr. Memory Rusike', role: 'University Pharmacist', phone: '+263712345012', email: 'memory@bindurauniv.ac.zw', isPrimary: true }
+    ],
+    phone: '+263712345012',
+    email: 'pharmacy@bindurauniv.ac.zw',
+    status: 'active',
+    stockOrderingFrequency: 'weekly',
+    creditLimit: 31000,
+    totalOrders: 189,
+    lastOrderDate: '2025-06-24',
+    createdBy: 'admin001',
+    createdAt: '2024-10-10',
+    approvedBy: 'admin001',
+    approvedAt: '2024-10-10',
+    stockLevels: {},
+    reorderThresholds: {}
+  },
+  {
+    id: 'ZW012',
+    name: 'Zvishavane Mine Pharmacy',
+    registrationNumber: 'ZW-PHM-012',
+    country: 'Zimbabwe',
+    city: 'Zvishavane',
+    address: '123 Mine Road, Zvishavane',
+    coordinates: { lat: -20.3333, lng: 30.0333 },
+    contactPersons: [
+      { id: 'cp013', name: 'Mr. Trust Gumbo', role: 'Industrial Pharmacist', phone: '+263712345013', email: 'trust@zvishavanemine.co.zw', isPrimary: true }
+    ],
+    phone: '+263712345013',
+    email: 'mine@zvishavanemine.co.zw',
+    status: 'active',
+    stockOrderingFrequency: 'monthly',
+    creditLimit: 29000,
+    totalOrders: 156,
+    lastOrderDate: '2025-06-20',
+    createdBy: 'sales002',
+    createdAt: '2024-11-15',
+    approvedBy: 'admin001',
+    approvedAt: '2024-11-16',
+    stockLevels: {},
+    reorderThresholds: {}
+  },
+  {
+    id: 'ZW013',
+    name: 'Rusape District Pharmacy',
+    registrationNumber: 'ZW-PHM-013',
+    country: 'Zimbabwe',
+    city: 'Rusape',
+    address: '456 District Road, Rusape',
+    coordinates: { lat: -18.5289, lng: 32.1256 },
+    contactPersons: [
+      { id: 'cp014', name: 'Dr. Fungai Chipunza', role: 'District Pharmacist', phone: '+263712345014', email: 'fungai@rusapedistrict.co.zw', isPrimary: true }
+    ],
+    phone: '+263712345014',
+    email: 'district@rusapedistrict.co.zw',
+    status: 'active',
+    stockOrderingFrequency: 'monthly',
+    creditLimit: 26000,
+    totalOrders: 143,
+    lastOrderDate: '2025-06-22',
+    createdBy: 'sales001',
+    createdAt: '2024-12-01',
+    approvedBy: 'admin001',
+    approvedAt: '2024-12-02',
+    stockLevels: {},
+    reorderThresholds: {}
+  },
+  {
+    id: 'ZW014',
+    name: 'Chinhoyi Provincial Pharmacy',
+    registrationNumber: 'ZW-PHM-014',
+    country: 'Zimbabwe',
+    city: 'Chinhoyi',
+    address: '789 Provincial Avenue, Chinhoyi',
+    coordinates: { lat: -17.3667, lng: 30.2000 },
+    contactPersons: [
+      { id: 'cp015', name: 'Mrs. Shuvai Dongo', role: 'Provincial Pharmacist', phone: '+263712345015', email: 'shuvai@chinhoyiprovincial.co.zw', isPrimary: true }
+    ],
+    phone: '+263712345015',
+    email: 'provincial@chinhoyiprovincial.co.zw',
+    status: 'active',
+    stockOrderingFrequency: 'weekly',
+    creditLimit: 34000,
+    totalOrders: 201,
+    lastOrderDate: '2025-06-25',
+    createdBy: 'admin001',
+    createdAt: '2025-01-10',
+    approvedBy: 'admin001',
+    approvedAt: '2025-01-10',
+    stockLevels: {},
+    reorderThresholds: {}
+  },
+  {
+    id: 'ZW015',
+    name: 'Gokwe North Pharmacy',
+    registrationNumber: 'ZW-PHM-015',
+    country: 'Zimbabwe',
+    city: 'Gokwe',
+    address: '321 Cotton Road, Gokwe North',
+    coordinates: { lat: -18.2042, lng: 28.9347 },
+    contactPersons: [
+      { id: 'cp016', name: 'Mr. Honest Macheka', role: 'Rural Pharmacist', phone: '+263712345016', email: 'honest@gokwenorth.co.zw', isPrimary: true }
+    ],
+    phone: '+263712345016',
+    email: 'rural@gokwenorth.co.zw',
+    status: 'active',
+    stockOrderingFrequency: 'monthly',
+    creditLimit: 18000,
+    totalOrders: 87,
+    lastOrderDate: '2025-06-18',
+    createdBy: 'sales002',
+    createdAt: '2025-02-14',
+    approvedBy: 'admin001',
+    approvedAt: '2025-02-15',
+    stockLevels: {},
+    reorderThresholds: {}
+  },
+  {
+    id: 'ZW016',
+    name: 'Kariba Lake Pharmacy',
+    registrationNumber: 'ZW-PHM-016',
+    country: 'Zimbabwe',
+    city: 'Kariba',
+    address: '654 Lake View Road, Kariba',
+    coordinates: { lat: -16.5167, lng: 28.8000 },
+    contactPersons: [
+      { id: 'cp017', name: 'Dr. Tinashe Mapfumo', role: 'Tourism Pharmacist', phone: '+263712345017', email: 'tinashe@karibalake.co.zw', isPrimary: true }
+    ],
+    phone: '+263712345017',
+    email: 'lake@karibalake.co.zw',
+    status: 'active',
+    stockOrderingFrequency: 'weekly',
+    creditLimit: 25000,
+    totalOrders: 134,
+    lastOrderDate: '2025-06-26',
+    createdBy: 'sales001',
+    createdAt: '2025-03-20',
+    approvedBy: 'admin001',
+    approvedAt: '2025-03-21',
+    stockLevels: {},
+    reorderThresholds: {}
+  },
+  {
+    id: 'ZW017',
+    name: 'Hwange Coal Pharmacy',
+    registrationNumber: 'ZW-PHM-017',
+    country: 'Zimbabwe',
+    city: 'Hwange',
+    address: '987 Coal Mine Avenue, Hwange',
+    coordinates: { lat: -18.3667, lng: 26.5000 },
+    contactPersons: [
+      { id: 'cp018', name: 'Mrs. Rejoice Ncube', role: 'Mining Pharmacist', phone: '+263712345018', email: 'rejoice@hwangecoal.co.zw', isPrimary: true }
+    ],
+    phone: '+263712345018',
+    email: 'coal@hwangecoal.co.zw',
+    status: 'active',
+    stockOrderingFrequency: 'monthly',
+    creditLimit: 32000,
+    totalOrders: 178,
+    lastOrderDate: '2025-06-21',
+    createdBy: 'sales002',
+    createdAt: '2025-04-05',
+    approvedBy: 'admin001',
+    approvedAt: '2025-04-06',
+    stockLevels: {},
+    reorderThresholds: {}
+  },
+  {
+    id: 'ZW018',
+    name: 'Victoria Falls Tourist Pharmacy',
+    registrationNumber: 'ZW-PHM-018',
+    country: 'Zimbabwe',
+    city: 'Victoria Falls',
+    address: '111 Livingstone Way, Victoria Falls',
+    coordinates: { lat: -17.9243, lng: 25.8572 },
+    contactPersons: [
+      { id: 'cp019', name: 'Dr. Simba Mavhudzi', role: 'Tourist Pharmacist', phone: '+263712345019', email: 'simba@vicfallstourist.co.zw', isPrimary: true }
+    ],
+    phone: '+263712345019',
+    email: 'tourist@vicfallstourist.co.zw',
+    status: 'active',
+    stockOrderingFrequency: 'weekly',
+    creditLimit: 28000,
+    totalOrders: 165,
+    lastOrderDate: '2025-06-25',
+    createdBy: 'admin001',
+    createdAt: '2025-05-10',
+    approvedBy: 'admin001',
+    approvedAt: '2025-05-10',
+    stockLevels: {},
+    reorderThresholds: {}
+  },
+  {
+    id: 'ZW019',
+    name: 'Beitbridge Border Pharmacy',
+    registrationNumber: 'ZW-PHM-019',
+    country: 'Zimbabwe',
+    city: 'Beitbridge',
+    address: '222 Border Road, Beitbridge',
+    coordinates: { lat: -22.2167, lng: 30.0000 },
+    contactPersons: [
+      { id: 'cp020', name: 'Mr. Knowledge Sibanda', role: 'Border Pharmacist', phone: '+263712345020', email: 'knowledge@beitbridgeborder.co.zw', isPrimary: true }
+    ],
+    phone: '+263712345020',
+    email: 'border@beitbridgeborder.co.zw',
+    status: 'active',
+    stockOrderingFrequency: 'weekly',
+    creditLimit: 23000,
+    totalOrders: 142,
+    lastOrderDate: '2025-06-24',
+    createdBy: 'sales001',
+    createdAt: '2025-06-01',
+    approvedBy: 'admin001',
+    approvedAt: '2025-06-02',
+    stockLevels: {},
+    reorderThresholds: {}
+  },
+  {
+    id: 'ZW020',
+    name: 'Plumtree Cross Border Pharmacy',
+    registrationNumber: 'ZW-PHM-020',
+    country: 'Zimbabwe',
+    city: 'Plumtree',
+    address: '333 Cross Border Street, Plumtree',
+    coordinates: { lat: -20.4833, lng: 27.8167 },
+    contactPersons: [
+      { id: 'cp021', name: 'Dr. Precious Moyo', role: 'Cross Border Pharmacist', phone: '+263712345021', email: 'precious@plumtreecross.co.zw', isPrimary: true }
+    ],
+    phone: '+263712345021',
+    email: 'cross@plumtreecross.co.zw',
+    status: 'active',
+    stockOrderingFrequency: 'monthly',
+    creditLimit: 21000,
+    totalOrders: 98,
+    lastOrderDate: '2025-06-19',
+    createdBy: 'sales002',
+    createdAt: '2025-06-15',
+    approvedBy: 'admin001',
+    approvedAt: '2025-06-16',
+    stockLevels: {},
+    reorderThresholds: {}
+  }
+];
+
+// Zambia Pharmacies (15)
+const zambiaPharmacies: Pharmacy[] = [
+  {
+    id: 'ZM001',
+    name: 'Lusaka Medical Centre Pharmacy',
+    registrationNumber: 'ZM-PHM-001',
+    country: 'Zambia',
+    city: 'Lusaka',
+    address: '123 Cairo Road, Lusaka',
+    coordinates: { lat: -15.3875, lng: 28.3228 },
+    contactPersons: [
+      { id: 'cp021', name: 'Dr. Mwansa Kapembwa', role: 'Chief Pharmacist', phone: '+260971234001', email: 'mwansa@lusakamed.zm', isPrimary: true },
+      { id: 'cp022', name: 'Jane Mulenga', role: 'Dispensing Assistant', phone: '+260971234002', email: 'jane@lusakamed.zm', isPrimary: false }
+    ],
+    phone: '+260971234001',
+    email: 'pharmacy@lusakamed.zm',
+    status: 'active',
+    stockOrderingFrequency: 'weekly',
+    creditLimit: 45000,
+    totalOrders: 312,
+    lastOrderDate: '2025-06-25',
+    createdBy: 'admin001',
+    createdAt: '2024-01-20',
+    approvedBy: 'admin001',
+    approvedAt: '2024-01-20',
+    stockLevels: {},
+    reorderThresholds: {}
+  },
+  {
+    id: 'ZM002',
+    name: 'Ndola Copper Belt Pharmacy',
+    registrationNumber: 'ZM-PHM-002',
+    country: 'Zambia',
+    city: 'Ndola',
+    address: '456 Independence Avenue, Ndola',
+    coordinates: { lat: -12.9644, lng: 28.6368 },
+    contactPersons: [
+      { id: 'cp023', name: 'Dr. Chanda Lungu', role: 'Pharmacy Manager', phone: '+260971234003', email: 'chanda@ndolapharm.zm', isPrimary: true }
+    ],
+    phone: '+260971234003',
+    email: 'orders@ndolapharm.zm',
+    status: 'active',
+    stockOrderingFrequency: 'monthly',
+    creditLimit: 38000,
+    totalOrders: 267,
+    lastOrderDate: '2025-06-18',
+    createdBy: 'sales003',
+    createdAt: '2024-02-05',
+    approvedBy: 'admin001',
+    approvedAt: '2024-02-06',
+    stockLevels: {},
+    reorderThresholds: {}
+  },
+  {
+    id: 'ZM003',
+    name: 'Kitwe Mining Dispensary',
+    registrationNumber: 'ZM-PHM-003',
+    country: 'Zambia',
+    city: 'Kitwe',
+    address: '789 President Avenue, Kitwe',
+    coordinates: { lat: -12.8024, lng: 28.2132 },
+    contactPersons: [
+      { id: 'cp024', name: 'Mr. Joseph Banda', role: 'Senior Pharmacist', phone: '+260971234004', email: 'joseph@kitwemed.zm', isPrimary: true }
+    ],
+    phone: '+260971234004',
+    email: 'dispensary@kitwemed.zm',
+    status: 'active',
+    stockOrderingFrequency: 'weekly',
+    creditLimit: 32000,
+    totalOrders: 198,
+    lastOrderDate: '2025-06-23',
+    createdBy: 'sales003',
+    createdAt: '2024-03-10',
+    approvedBy: 'admin001',
+    approvedAt: '2024-03-11',
+    stockLevels: {},
+    reorderThresholds: {}
+  },
+  // Additional Zambia pharmacies (4-15)
+  {
+    id: 'ZM004',
+    name: 'Livingstone Tourist Pharmacy',
+    registrationNumber: 'ZM-PHM-004',
+    country: 'Zambia',
+    city: 'Livingstone',
+    address: '321 Mosi-oa-Tunya Road, Livingstone',
+    coordinates: { lat: -17.8419, lng: 25.8661 },
+    contactPersons: [
+      { id: 'cp025', name: 'Dr. Namakau Phiri', role: 'Tourist Pharmacist', phone: '+260971234005', email: 'namakau@livingstonetourist.zm', isPrimary: true }
+    ],
+    phone: '+260971234005',
+    email: 'tourist@livingstonetourist.zm',
+    status: 'active',
+    stockOrderingFrequency: 'weekly',
+    creditLimit: 41000,
+    totalOrders: 276,
+    lastOrderDate: '2025-06-26',
+    createdBy: 'admin001',
+    createdAt: '2024-01-25',
+    approvedBy: 'admin001',
+    approvedAt: '2024-01-25',
+    stockLevels: {},
+    reorderThresholds: {}
+  },
+  {
+    id: 'ZM005',
+    name: 'Kabwe Central Pharmacy',
+    registrationNumber: 'ZM-PHM-005',
+    country: 'Zambia',
+    city: 'Kabwe',
+    address: '654 Independence Avenue, Kabwe',
+    coordinates: { lat: -14.4469, lng: 28.4464 },
+    contactPersons: [
+      { id: 'cp026', name: 'Mr. Moses Mwanza', role: 'Community Pharmacist', phone: '+260971234006', email: 'moses@kabwecentral.zm', isPrimary: true }
+    ],
+    phone: '+260971234006',
+    email: 'central@kabwecentral.zm',
+    status: 'active',
+    stockOrderingFrequency: 'monthly',
+    creditLimit: 29000,
+    totalOrders: 187,
+    lastOrderDate: '2025-06-21',
+    createdBy: 'sales003',
+    createdAt: '2024-03-15',
+    approvedBy: 'admin001',
+    approvedAt: '2024-03-16',
+    stockLevels: {},
+    reorderThresholds: {}
+  },
+  {
+    id: 'ZM006',
+    name: 'Chingola Mining Pharmacy',
+    registrationNumber: 'ZM-PHM-006',
+    country: 'Zambia',
+    city: 'Chingola',
+    address: '987 Mine Road, Chingola',
+    coordinates: { lat: -12.5284, lng: 27.8639 },
+    contactPersons: [
+      { id: 'cp027', name: 'Dr. Patricia Tembo', role: 'Mining Pharmacist', phone: '+260971234007', email: 'patricia@chingolamine.zm', isPrimary: true }
+    ],
+    phone: '+260971234007',
+    email: 'mining@chingolamine.zm',
+    status: 'active',
+    stockOrderingFrequency: 'weekly',
+    creditLimit: 36000,
+    totalOrders: 223,
+    lastOrderDate: '2025-06-24',
+    createdBy: 'sales003',
+    createdAt: '2024-04-20',
+    approvedBy: 'admin001',
+    approvedAt: '2024-04-21',
+    stockLevels: {},
+    reorderThresholds: {}
+  },
+  {
+    id: 'ZM007',
+    name: 'Mufulira Copper Pharmacy',
+    registrationNumber: 'ZM-PHM-007',
+    country: 'Zambia',
+    city: 'Mufulira',
+    address: '111 Copper Street, Mufulira',
+    coordinates: { lat: -12.5500, lng: 28.2400 },
+    contactPersons: [
+      { id: 'cp028', name: 'Mr. Frank Chipeta', role: 'Industrial Pharmacist', phone: '+260971234008', email: 'frank@mufuliracopper.zm', isPrimary: true }
+    ],
+    phone: '+260971234008',
+    email: 'copper@mufuliracopper.zm',
+    status: 'active',
+    stockOrderingFrequency: 'weekly',
+    creditLimit: 34000,
+    totalOrders: 209,
+    lastOrderDate: '2025-06-25',
+    createdBy: 'sales003',
+    createdAt: '2024-05-05',
+    approvedBy: 'admin001',
+    approvedAt: '2024-05-06',
+    stockLevels: {},
+    reorderThresholds: {}
+  },
+  {
+    id: 'ZM008',
+    name: 'Solwezi Provincial Pharmacy',
+    registrationNumber: 'ZM-PHM-008',
+    country: 'Zambia',
+    city: 'Solwezi',
+    address: '222 Provincial Road, Solwezi',
+    coordinates: { lat: -12.1742, lng: 26.9059 },
+    contactPersons: [
+      { id: 'cp029', name: 'Dr. Grace Mbewe', role: 'Provincial Pharmacist', phone: '+260971234009', email: 'grace@solweziprovincial.zm', isPrimary: true }
+    ],
+    phone: '+260971234009',
+    email: 'provincial@solweziprovincial.zm',
+    status: 'active',
+    stockOrderingFrequency: 'monthly',
+    creditLimit: 31000,
+    totalOrders: 165,
+    lastOrderDate: '2025-06-20',
+    createdBy: 'admin001',
+    createdAt: '2024-06-10',
+    approvedBy: 'admin001',
+    approvedAt: '2024-06-10',
+    stockLevels: {},
+    reorderThresholds: {}
+  },
+  {
+    id: 'ZM009',
+    name: 'Chipata Border Pharmacy',
+    registrationNumber: 'ZM-PHM-009',
+    country: 'Zambia',
+    city: 'Chipata',
+    address: '333 Border Avenue, Chipata',
+    coordinates: { lat: -13.6333, lng: 32.6500 },
+    contactPersons: [
+      { id: 'cp030', name: 'Mr. Isaac Nyirenda', role: 'Border Pharmacist', phone: '+260971234010', email: 'isaac@chipataborder.zm', isPrimary: true }
+    ],
+    phone: '+260971234010',
+    email: 'border@chipataborder.zm',
+    status: 'active',
+    stockOrderingFrequency: 'weekly',
+    creditLimit: 26000,
+    totalOrders: 143,
+    lastOrderDate: '2025-06-23',
+    createdBy: 'sales003',
+    createdAt: '2024-07-25',
+    approvedBy: 'admin001',
+    approvedAt: '2024-07-26',
+    stockLevels: {},
+    reorderThresholds: {}
+  },
+  {
+    id: 'ZM010',
+    name: 'Kasama Northern Pharmacy',
+    registrationNumber: 'ZM-PHM-010',
+    country: 'Zambia',
+    city: 'Kasama',
+    address: '444 Northern Road, Kasama',
+    coordinates: { lat: -10.2167, lng: 31.1833 },
+    contactPersons: [
+      { id: 'cp031', name: 'Dr. Beatrice Mwila', role: 'Northern Pharmacist', phone: '+260971234011', email: 'beatrice@kasamanorthern.zm', isPrimary: true }
+    ],
+    phone: '+260971234011',
+    email: 'northern@kasamanorthern.zm',
+    status: 'active',
+    stockOrderingFrequency: 'monthly',
+    creditLimit: 23000,
+    totalOrders: 98,
+    lastOrderDate: '2025-06-18',
+    createdBy: 'sales003',
+    createdAt: '2024-08-30',
+    approvedBy: 'admin001',
+    approvedAt: '2024-08-31',
+    stockLevels: {},
+    reorderThresholds: {}
+  },
+  {
+    id: 'ZM011',
+    name: 'Mongu Western Pharmacy',
+    registrationNumber: 'ZM-PHM-011',
+    country: 'Zambia',
+    city: 'Mongu',
+    address: '555 Western Avenue, Mongu',
+    coordinates: { lat: -15.2500, lng: 23.1333 },
+    contactPersons: [
+      { id: 'cp032', name: 'Mr. Daniel Sichone', role: 'Western Pharmacist', phone: '+260971234012', email: 'daniel@monguwestern.zm', isPrimary: true }
+    ],
+    phone: '+260971234012',
+    email: 'western@monguwestern.zm',
+    status: 'active',
+    stockOrderingFrequency: 'monthly',
+    creditLimit: 21000,
+    totalOrders: 87,
+    lastOrderDate: '2025-06-19',
+    createdBy: 'sales003',
+    createdAt: '2024-09-15',
+    approvedBy: 'admin001',
+    approvedAt: '2024-09-16',
+    stockLevels: {},
+    reorderThresholds: {}
+  },
+  {
+    id: 'ZM012',
+    name: 'Mansa Luapula Pharmacy',
+    registrationNumber: 'ZM-PHM-012',
+    country: 'Zambia',
+    city: 'Mansa',
+    address: '666 Luapula Street, Mansa',
+    coordinates: { lat: -11.1944, lng: 28.8933 },
+    contactPersons: [
+      { id: 'cp033', name: 'Dr. Catherine Musonda', role: 'Luapula Pharmacist', phone: '+260971234013', email: 'catherine@mansaluapula.zm', isPrimary: true }
+    ],
+    phone: '+260971234013',
+    email: 'luapula@mansaluapula.zm',
+    status: 'active',
+    stockOrderingFrequency: 'monthly',
+    creditLimit: 19000,
+    totalOrders: 76,
+    lastOrderDate: '2025-06-17',
+    createdBy: 'sales003',
+    createdAt: '2024-10-20',
+    approvedBy: 'admin001',
+    approvedAt: '2024-10-21',
+    stockLevels: {},
+    reorderThresholds: {}
+  },
+  {
+    id: 'ZM013',
+    name: 'Mazabuka Sugar Pharmacy',
+    registrationNumber: 'ZM-PHM-013',
+    country: 'Zambia',
+    city: 'Mazabuka',
+    address: '777 Sugar Estate Road, Mazabuka',
+    coordinates: { lat: -15.8556, lng: 27.7481 },
+    contactPersons: [
+      { id: 'cp034', name: 'Mr. Emmanuel Zulu', role: 'Estate Pharmacist', phone: '+260971234014', email: 'emmanuel@mazabukasugar.zm', isPrimary: true }
+    ],
+    phone: '+260971234014',
+    email: 'sugar@mazabukasugar.zm',
+    status: 'active',
+    stockOrderingFrequency: 'weekly',
+    creditLimit: 27000,
+    totalOrders: 134,
+    lastOrderDate: '2025-06-22',
+    createdBy: 'sales003',
+    createdAt: '2024-11-25',
+    approvedBy: 'admin001',
+    approvedAt: '2024-11-26',
+    stockLevels: {},
+    reorderThresholds: {}
+  },
+  {
+    id: 'ZM014',
+    name: 'Choma Southern Pharmacy',
+    registrationNumber: 'ZM-PHM-014',
+    country: 'Zambia',
+    city: 'Choma',
+    address: '888 Southern Highway, Choma',
+    coordinates: { lat: -16.8089, lng: 26.9872 },
+    contactPersons: [
+      { id: 'cp035', name: 'Dr. Mercy Hamooya', role: 'Southern Pharmacist', phone: '+260971234015', email: 'mercy@chomasouthern.zm', isPrimary: true }
+    ],
+    phone: '+260971234015',
+    email: 'southern@chomasouthern.zm',
+    status: 'active',
+    stockOrderingFrequency: 'monthly',
+    creditLimit: 25000,
+    totalOrders: 112,
+    lastOrderDate: '2025-06-21',
+    createdBy: 'sales003',
+    createdAt: '2024-12-30',
+    approvedBy: 'admin001',
+    approvedAt: '2024-12-31',
+    stockLevels: {},
+    reorderThresholds: {}
+  },
+  {
+    id: 'ZM015',
+    name: 'Petauke Eastern Pharmacy',
+    registrationNumber: 'ZM-PHM-015',
+    country: 'Zambia',
+    city: 'Petauke',
+    address: '999 Eastern Road, Petauke',
+    coordinates: { lat: -14.2417, lng: 31.3194 },
+    contactPersons: [
+      { id: 'cp036', name: 'Mr. Rodgers Banda', role: 'Eastern Pharmacist', phone: '+260971234016', email: 'rodgers@petaukeeastern.zm', isPrimary: true }
+    ],
+    phone: '+260971234016',
+    email: 'eastern@petaukeeastern.zm',
+    status: 'active',
+    stockOrderingFrequency: 'monthly',
+    creditLimit: 22000,
+    totalOrders: 95,
+    lastOrderDate: '2025-06-19',
+    createdBy: 'sales003',
+    createdAt: '2025-01-15',
+    approvedBy: 'admin001',
+    approvedAt: '2025-01-16',
+    stockLevels: {},
+    reorderThresholds: {}
+  }
+];
+
+// Namibia Pharmacies (15)
+const namibiaPharmacies: Pharmacy[] = [
+  {
+    id: 'NA001',
+    name: 'Windhoek Central Pharmacy',
+    registrationNumber: 'NA-PHM-001',
+    country: 'Namibia',
+    city: 'Windhoek',
+    address: '123 Independence Avenue, Windhoek',
+    coordinates: { lat: -22.5597, lng: 17.0832 },
+    contactPersons: [
+      { id: 'cp041', name: 'Dr. Hans Mueller', role: 'Chief Pharmacist', phone: '+264811234001', email: 'hans@wdhkpharm.na', isPrimary: true },
+      { id: 'cp042', name: 'Maria Shejavali', role: 'Clinical Pharmacist', phone: '+264811234002', email: 'maria@wdhkpharm.na', isPrimary: false }
+    ],
+    phone: '+264811234001',
+    email: 'pharmacy@wdhkpharm.na',
+    status: 'active',
+    stockOrderingFrequency: 'weekly',
+    creditLimit: 55000,
+    totalOrders: 423,
+    lastOrderDate: '2025-06-26',
+    createdBy: 'admin001',
+    createdAt: '2024-01-10',
+    approvedBy: 'admin001',
+    approvedAt: '2024-01-10',
+    stockLevels: {},
+    reorderThresholds: {}
+  },
+  {
+    id: 'NA002',
+    name: 'Swakopmund Coast Pharmacy',
+    registrationNumber: 'NA-PHM-002',
+    country: 'Namibia',
+    city: 'Swakopmund',
+    address: '456 Kaiser Wilhelm Street, Swakopmund',
+    coordinates: { lat: -22.6792, lng: 14.5272 },
+    contactPersons: [
+      { id: 'cp043', name: 'Dr. Petrina Haifene', role: 'Pharmacy Manager', phone: '+264811234003', email: 'petrina@swkpharm.na', isPrimary: true }
+    ],
+    phone: '+264811234003',
+    email: 'coast@swkpharm.na',
+    status: 'active',
+    stockOrderingFrequency: 'monthly',
+    creditLimit: 42000,
+    totalOrders: 298,
+    lastOrderDate: '2025-06-19',
+    createdBy: 'sales004',
+    createdAt: '2024-02-28',
+    approvedBy: 'admin001',
+    approvedAt: '2024-03-01',
+    stockLevels: {},
+    reorderThresholds: {}
+  },
+  // Additional Namibia pharmacies (3-15)
+  {
+    id: 'NA003',
+    name: 'Walvis Bay Port Pharmacy',
+    registrationNumber: 'NA-PHM-003',
+    country: 'Namibia',
+    city: 'Walvis Bay',
+    address: '789 Port Road, Walvis Bay',
+    coordinates: { lat: -22.9576, lng: 14.5053 },
+    contactPersons: [
+      { id: 'cp044', name: 'Dr. Johannes Van Der Merwe', role: 'Port Pharmacist', phone: '+264811234004', email: 'johannes@walvisbayport.na', isPrimary: true }
+    ],
+    phone: '+264811234004',
+    email: 'port@walvisbayport.na',
+    status: 'active',
+    stockOrderingFrequency: 'weekly',
+    creditLimit: 39000,
+    totalOrders: 287,
+    lastOrderDate: '2025-06-25',
+    createdBy: 'sales004',
+    createdAt: '2024-03-10',
+    approvedBy: 'admin001',
+    approvedAt: '2024-03-11',
+    stockLevels: {},
+    reorderThresholds: {}
+  },
+  {
+    id: 'NA004',
+    name: 'Oshakati Northern Pharmacy',
+    registrationNumber: 'NA-PHM-004',
+    country: 'Namibia',
+    city: 'Oshakati',
+    address: '321 Northern Mall, Oshakati',
+    coordinates: { lat: -17.7889, lng: 15.6964 },
+    contactPersons: [
+      { id: 'cp045', name: 'Dr. Hilma Amakali', role: 'Northern Pharmacist', phone: '+264811234005', email: 'hilma@oshakatinorthern.na', isPrimary: true }
+    ],
+    phone: '+264811234005',
+    email: 'northern@oshakatinorthern.na',
+    status: 'active',
+    stockOrderingFrequency: 'monthly',
+    creditLimit: 33000,
+    totalOrders: 198,
+    lastOrderDate: '2025-06-22',
+    createdBy: 'sales004',
+    createdAt: '2024-04-15',
+    approvedBy: 'admin001',
+    approvedAt: '2024-04-16',
+    stockLevels: {},
+    reorderThresholds: {}
+  },
+  {
+    id: 'NA005',
+    name: 'Rundu Kavango Pharmacy',
+    registrationNumber: 'NA-PHM-005',
+    country: 'Namibia',
+    city: 'Rundu',
+    address: '654 Kavango Road, Rundu',
+    coordinates: { lat: -17.9289, lng: 19.7542 },
+    contactPersons: [
+      { id: 'cp046', name: 'Mr. Andreas Mukuve', role: 'Kavango Pharmacist', phone: '+264811234006', email: 'andreas@rundukavango.na', isPrimary: true }
+    ],
+    phone: '+264811234006',
+    email: 'kavango@rundukavango.na',
+    status: 'active',
+    stockOrderingFrequency: 'monthly',
+    creditLimit: 28000,
+    totalOrders: 145,
+    lastOrderDate: '2025-06-20',
+    createdBy: 'sales004',
+    createdAt: '2024-05-20',
+    approvedBy: 'admin001',
+    approvedAt: '2024-05-21',
+    stockLevels: {},
+    reorderThresholds: {}
+  },
+  {
+    id: 'NA006',
+    name: 'Otjiwarongo Central Pharmacy',
+    registrationNumber: 'NA-PHM-006',
+    country: 'Namibia',
+    city: 'Otjiwarongo',
+    address: '987 Central Avenue, Otjiwarongo',
+    coordinates: { lat: -20.4622, lng: 16.6483 },
+    contactPersons: [
+      { id: 'cp047', name: 'Dr. Katrina Uahengo', role: 'Central Pharmacist', phone: '+264811234007', email: 'katrina@otjiwarongocentral.na', isPrimary: true }
+    ],
+    phone: '+264811234007',
+    email: 'central@otjiwarongocentral.na',
+    status: 'active',
+    stockOrderingFrequency: 'weekly',
+    creditLimit: 35000,
+    totalOrders: 212,
+    lastOrderDate: '2025-06-24',
+    createdBy: 'admin001',\n    createdAt: '2024-06-25',\n    approvedBy: 'admin001',\n    approvedAt: '2024-06-25',\n    stockLevels: {},\n    reorderThresholds: {}\n  },\n  {\n    id: 'NA007',\n    name: 'Grootfontein Northern Pharmacy',\n    registrationNumber: 'NA-PHM-007',\n    country: 'Namibia',\n    city: 'Grootfontein',\n    address: '111 Northern Street, Grootfontein',\n    coordinates: { lat: -19.5667, lng: 18.1167 },\n    contactPersons: [\n      { id: 'cp048', name: 'Mr. Wilhelm Haimbodi', role: 'Regional Pharmacist', phone: '+264811234008', email: 'wilhelm@grootfonteinnorthern.na', isPrimary: true }\n    ],\n    phone: '+264811234008',\n    email: 'northern@grootfonteinnorthern.na',\n    status: 'active',\n    stockOrderingFrequency: 'monthly',\n    creditLimit: 30000,\n    totalOrders: 167,\n    lastOrderDate: '2025-06-21',\n    createdBy: 'sales004',\n    createdAt: '2024-07-30',\n    approvedBy: 'admin001',\n    approvedAt: '2024-07-31',\n    stockLevels: {},\n    reorderThresholds: {}\n  },\n  {\n    id: 'NA008',\n    name: 'Gobabis Eastern Pharmacy',\n    registrationNumber: 'NA-PHM-008',\n    country: 'Namibia',\n    city: 'Gobabis',\n    address: '222 Eastern Highway, Gobabis',\n    coordinates: { lat: -22.4500, lng: 18.9667 },\n    contactPersons: [\n      { id: 'cp049', name: 'Dr. Selma Tjihero', role: 'Eastern Pharmacist', phone: '+264811234009', email: 'selma@gobabiseastern.na', isPrimary: true }\n    ],\n    phone: '+264811234009',\n    email: 'eastern@gobabiseastern.na',\n    status: 'active',\n    stockOrderingFrequency: 'monthly',\n    creditLimit: 26000,\n    totalOrders: 134,\n    lastOrderDate: '2025-06-19',\n    createdBy: 'sales004',\n    createdAt: '2024-08-15',\n    approvedBy: 'admin001',\n    approvedAt: '2024-08-16',\n    stockLevels: {},\n    reorderThresholds: {}\n  },\n  {\n    id: 'NA009',\n    name: 'Mariental Southern Pharmacy',\n    registrationNumber: 'NA-PHM-009',\n    country: 'Namibia',\n    city: 'Mariental',\n    address: '333 Southern Road, Mariental',\n    coordinates: { lat: -24.6333, lng: 17.9667 },\n    contactPersons: [\n      { id: 'cp050', name: 'Mr. Festus Gariseb', role: 'Southern Pharmacist', phone: '+264811234010', email: 'festus@marientalsouthern.na', isPrimary: true }\n    ],\n    phone: '+264811234010',\n    email: 'southern@marientalsouthern.na',\n    status: 'active',\n    stockOrderingFrequency: 'monthly',\n    creditLimit: 24000,\n    totalOrders: 112,\n    lastOrderDate: '2025-06-18',\n    createdBy: 'sales004',\n    createdAt: '2024-09-20',\n    approvedBy: 'admin001',\n    approvedAt: '2024-09-21',\n    stockLevels: {},\n    reorderThresholds: {}\n  },\n  {\n    id: 'NA010',\n    name: 'Rehoboth Community Pharmacy',\n    registrationNumber: 'NA-PHM-010',\n    country: 'Namibia',\n    city: 'Rehoboth',\n    address: '444 Community Center, Rehoboth',\n    coordinates: { lat: -23.3167, lng: 17.0833 },\n    contactPersons: [\n      { id: 'cp051', name: 'Dr. Lucia Kooper', role: 'Community Pharmacist', phone: '+264811234011', email: 'lucia@rehobothcommunity.na', isPrimary: true }\n    ],\n    phone: '+264811234011',\n    email: 'community@rehobothcommunity.na',\n    status: 'active',\n    stockOrderingFrequency: 'weekly',\n    creditLimit: 31000,\n    totalOrders: 189,\n    lastOrderDate: '2025-06-23',\n    createdBy: 'admin001',\n    createdAt: '2024-10-25',\n    approvedBy: 'admin001',\n    approvedAt: '2024-10-25',\n    stockLevels: {},\n    reorderThresholds: {}\n  },\n  {\n    id: 'NA011',\n    name: 'Okahandja Railway Pharmacy',\n    registrationNumber: 'NA-PHM-011',\n    country: 'Namibia',\n    city: 'Okahandja',\n    address: '555 Railway Station Road, Okahandja',\n    coordinates: { lat: -21.9833, lng: 16.9167 },\n    contactPersons: [\n      { id: 'cp052', name: 'Mr. Immanuel Gaeses', role: 'Railway Pharmacist', phone: '+264811234012', email: 'immanuel@okahandjarailway.na', isPrimary: true }\n    ],\n    phone: '+264811234012',\n    email: 'railway@okahandjarailway.na',\n    status: 'active',\n    stockOrderingFrequency: 'weekly',\n    creditLimit: 27000,\n    totalOrders: 156,\n    lastOrderDate: '2025-06-26',\n    createdBy: 'sales004',\n    createdAt: '2024-11-30',\n    approvedBy: 'admin001',\n    approvedAt: '2024-12-01',\n    stockLevels: {},\n    reorderThresholds: {}\n  },\n  {\n    id: 'NA012',\n    name: 'Keetmanshoop Southern Border Pharmacy',\n    registrationNumber: 'NA-PHM-012',\n    country: 'Namibia',\n    city: 'Keetmanshoop',\n    address: '666 Border Gate Road, Keetmanshoop',\n    coordinates: { lat: -26.5833, lng: 18.1333 },\n    contactPersons: [\n      { id: 'cp053', name: 'Dr. Magdalena Goagoses', role: 'Border Pharmacist', phone: '+264811234013', email: 'magdalena@keetmanshoopborder.na', isPrimary: true }\n    ],\n    phone: '+264811234013',\n    email: 'border@keetmanshoopborder.na',\n    status: 'active',\n    stockOrderingFrequency: 'monthly',\n    creditLimit: 22000,\n    totalOrders: 98,\n    lastOrderDate: '2025-06-17',\n    createdBy: 'sales004',\n    createdAt: '2025-01-05',\n    approvedBy: 'admin001',\n    approvedAt: '2025-01-06',\n    stockLevels: {},\n    reorderThresholds: {}\n  },\n  {\n    id: 'NA013',\n    name: 'Tsumeb Mining Pharmacy',\n    registrationNumber: 'NA-PHM-013',\n    country: 'Namibia',\n    city: 'Tsumeb',\n    address: '777 Mining Complex, Tsumeb',\n    coordinates: { lat: -19.2333, lng: 17.7167 },\n    contactPersons: [\n      { id: 'cp054', name: 'Mr. Paulus Shikomba', role: 'Mining Pharmacist', phone: '+264811234014', email: 'paulus@tsumebmining.na', isPrimary: true }\n    ],\n    phone: '+264811234014',\n    email: 'mining@tsumebmining.na',\n    status: 'active',\n    stockOrderingFrequency: 'weekly',\n    creditLimit: 34000,\n    totalOrders: 203,\n    lastOrderDate: '2025-06-25',\n    createdBy: 'sales004',\n    createdAt: '2025-02-10',\n    approvedBy: 'admin001',\n    approvedAt: '2025-02-11',\n    stockLevels: {},\n    reorderThresholds: {}\n  },\n  {\n    id: 'NA014',\n    name: 'Katima Mulilo Caprivi Pharmacy',\n    registrationNumber: 'NA-PHM-014',\n    country: 'Namibia',\n    city: 'Katima Mulilo',\n    address: '888 Caprivi Strip Road, Katima Mulilo',\n    coordinates: { lat: -17.5069, lng: 24.2750 },\n    contactPersons: [\n      { id: 'cp055', name: 'Dr. Albertina Muyoba', role: 'Caprivi Pharmacist', phone: '+264811234015', email: 'albertina@katimacaprivi.na', isPrimary: true }\n    ],\n    phone: '+264811234015',\n    email: 'caprivi@katimacaprivi.na',\n    status: 'active',\n    stockOrderingFrequency: 'monthly',\n    creditLimit: 25000,\n    totalOrders: 123,\n    lastOrderDate: '2025-06-20',\n    createdBy: 'sales004',\n    createdAt: '2025-03-15',\n    approvedBy: 'admin001',\n    approvedAt: '2025-03-16',\n    stockLevels: {},\n    reorderThresholds: {}\n  },\n  {\n    id: 'NA015',\n    name: 'Henties Bay Coastal Pharmacy',\n    registrationNumber: 'NA-PHM-015',\n    country: 'Namibia',\n    city: 'Henties Bay',\n    address: '999 Coastal Drive, Henties Bay',\n    coordinates: { lat: -22.1167, lng: 14.2833 },\n    contactPersons: [\n      { id: 'cp056', name: 'Mr. Titus Shaanika', role: 'Coastal Pharmacist', phone: '+264811234016', email: 'titus@hentiesbaycoastal.na', isPrimary: true }\n    ],\n    phone: '+264811234016',\n    email: 'coastal@hentiesbaycoastal.na',\n    status: 'active',\n    stockOrderingFrequency: 'weekly',\n    creditLimit: 29000,\n    totalOrders: 178,\n    lastOrderDate: '2025-06-24',\n    createdBy: 'admin001',\n    createdAt: '2025-04-20',\n    approvedBy: 'admin001',\n    approvedAt: '2025-04-20',\n    stockLevels: {},\n    reorderThresholds: {}\n  }\n];
+
+// 100 Products with comprehensive details
+const products: Product[] = [
+  {
+    id: 'PROD001',
+    name: 'Paracetamol',
+    genericName: 'Acetaminophen',
+    manufacturer: 'PharmaCorp Ltd',
+    category: 'Analgesics',
+    strength: '500mg',
+    formulation: 'Tablets',
+    packageSize: '100 tablets',
+    batchNumber: 'PC001-2025',
+    expiryDate: '2026-12-31',
+    imageUrl: '/images/medicines/paracetamol.png',
+    warehouseLocation: 'A1-001',
+    currentStock: 5000,
+    reservedStock: 200,
+    availableStock: 4800,
+    reorderLevel: 1000,
+    maxStock: 10000,
+    costPrice: 2.50,
+    sellingPrice: 4.99,
+    currency: 'USD',
+    isControlled: false,
+    requiresPrescription: false,
+    storageConditions: 'Store below 25°C in dry place',
+    createdAt: '2024-01-15',
+    updatedAt: '2025-06-26'
+  },
+  {
+    id: 'PROD002',
+    name: 'Amoxicillin',
+    genericName: 'Amoxicillin',
+    manufacturer: 'MedLife Industries',
+    category: 'Antibiotics',
+    strength: '250mg',
+    formulation: 'Capsules',
+    packageSize: '21 capsules',
+    batchNumber: 'ML002-2025',
+    expiryDate: '2027-03-15',
+    imageUrl: '/images/medicines/amoxicillin.png',
+    warehouseLocation: 'B2-015',
+    currentStock: 3200,
+    reservedStock: 150,
+    availableStock: 3050,
+    reorderLevel: 500,
+    maxStock: 5000,
+    costPrice: 8.75,
+    sellingPrice: 15.99,
+    currency: 'USD',
+    isControlled: false,
+    requiresPrescription: true,
+    storageConditions: 'Store below 25°C, protect from moisture',
+    createdAt: '2024-01-20',
+    updatedAt: '2025-06-25'
+  },
+  {
+    id: 'PROD003',
+    name: 'Metformin',
+    genericName: 'Metformin HCl',
+    manufacturer: 'DiabetCare Pharma',
+    category: 'Antidiabetics',
+    strength: '500mg',
+    formulation: 'Extended Release Tablets',
+    packageSize: '60 tablets',
+    batchNumber: 'DC003-2025',
+    expiryDate: '2027-08-20',
+    imageUrl: '/images/medicines/metformin.png',
+    warehouseLocation: 'C3-022',
+    currentStock: 2800,
+    reservedStock: 100,
+    availableStock: 2700,
+    reorderLevel: 400,
+    maxStock: 4000,
+    costPrice: 12.30,
+    sellingPrice: 22.50,
+    currency: 'USD',
+    isControlled: false,
+    requiresPrescription: true,
+    storageConditions: 'Store at room temperature, away from light',
+    createdAt: '2024-02-01',
+    updatedAt: '2025-06-24'
+  },
+  // Cardiovascular Medications
+  {
+    id: 'PROD004',
+    name: 'Amlodipine',
+    genericName: 'Amlodipine Besylate',
+    manufacturer: 'CardioMed Pharma',
+    category: 'Cardiovascular',
+    strength: '5mg',
+    formulation: 'Tablets',
+    packageSize: '30 tablets',
+    batchNumber: 'CM004-2025',
+    expiryDate: '2027-01-10',
+    imageUrl: '/images/medicines/amlodipine.png',
+    warehouseLocation: 'D4-031',
+    currentStock: 1850,
+    reservedStock: 80,
+    availableStock: 1770,
+    reorderLevel: 300,
+    maxStock: 3000,
+    costPrice: 15.60,
+    sellingPrice: 28.99,
+    currency: 'USD',
+    isControlled: false,
+    requiresPrescription: true,
+    storageConditions: 'Store below 30°C, protect from light',
+    createdAt: '2024-02-15',
+    updatedAt: '2025-06-26'
+  },
+  {
+    id: 'PROD005',
+    name: 'Atorvastatin',
+    genericName: 'Atorvastatin Calcium',
+    manufacturer: 'LipidCare Inc',
+    category: 'Cardiovascular',
+    strength: '20mg',
+    formulation: 'Tablets',
+    packageSize: '30 tablets',
+    batchNumber: 'LC005-2025',
+    expiryDate: '2026-11-30',
+    imageUrl: '/images/medicines/atorvastatin.png',
+    warehouseLocation: 'D4-032',
+    currentStock: 2100,
+    reservedStock: 90,
+    availableStock: 2010,
+    reorderLevel: 400,
+    maxStock: 3500,
+    costPrice: 22.40,
+    sellingPrice: 41.99,
+    currency: 'USD',
+    isControlled: false,
+    requiresPrescription: true,
+    storageConditions: 'Store at room temperature',
+    createdAt: '2024-03-01',
+    updatedAt: '2025-06-25'
+  },
+  // Respiratory Medications
+  {
+    id: 'PROD006',
+    name: 'Salbutamol Inhaler',
+    genericName: 'Salbutamol Sulphate',
+    manufacturer: 'RespiraTech',
+    category: 'Respiratory',
+    strength: '100mcg/dose',
+    formulation: 'Pressurized Inhaler',
+    packageSize: '200 doses',
+    batchNumber: 'RT006-2025',
+    expiryDate: '2026-09-15',
+    imageUrl: '/images/medicines/salbutamol.png',
+    warehouseLocation: 'E5-041',
+    currentStock: 800,
+    reservedStock: 35,
+    availableStock: 765,
+    reorderLevel: 150,
+    maxStock: 1200,
+    costPrice: 18.90,
+    sellingPrice: 32.99,
+    currency: 'USD',
+    isControlled: false,
+    requiresPrescription: true,
+    storageConditions: 'Store below 30°C, do not freeze',
+    createdAt: '2024-03-20',
+    updatedAt: '2025-06-24'
+  },
+  {
+    id: 'PROD007',
+    name: 'Prednisolone',
+    genericName: 'Prednisolone',
+    manufacturer: 'SteroidMed Labs',
+    category: 'Corticosteroids',
+    strength: '5mg',
+    formulation: 'Tablets',
+    packageSize: '30 tablets',
+    batchNumber: 'SL007-2025',
+    expiryDate: '2027-06-20',
+    imageUrl: '/images/medicines/prednisolone.png',
+    warehouseLocation: 'F6-051',
+    currentStock: 1200,
+    reservedStock: 60,
+    availableStock: 1140,
+    reorderLevel: 200,
+    maxStock: 2000,
+    costPrice: 12.30,
+    sellingPrice: 23.50,
+    currency: 'USD',
+    isControlled: true,
+    requiresPrescription: true,
+    storageConditions: 'Store below 25°C, keep dry',
+    createdAt: '2024-04-10',
+    updatedAt: '2025-06-23'
+  },
+  // Pain Relief & NSAIDs
+  {
+    id: 'PROD008',
+    name: 'Ibuprofen',
+    genericName: 'Ibuprofen',
+    manufacturer: 'PainRelief Corp',
+    category: 'NSAIDs',
+    strength: '400mg',
+    formulation: 'Tablets',
+    packageSize: '20 tablets',
+    batchNumber: 'PR008-2025',
+    expiryDate: '2026-12-31',
+    imageUrl: '/images/medicines/ibuprofen.png',
+    warehouseLocation: 'A1-008',
+    currentStock: 4500,
+    reservedStock: 180,
+    availableStock: 4320,
+    reorderLevel: 800,
+    maxStock: 6000,
+    costPrice: 3.20,
+    sellingPrice: 6.99,
+    currency: 'USD',
+    isControlled: false,
+    requiresPrescription: false,
+    storageConditions: 'Store below 25°C',
+    createdAt: '2024-01-30',
+    updatedAt: '2025-06-26'
+  },
+  {
+    id: 'PROD009',
+    name: 'Diclofenac Gel',
+    genericName: 'Diclofenac Sodium',
+    manufacturer: 'TopicalMed',
+    category: 'Topical NSAIDs',
+    strength: '1%',
+    formulation: 'Gel',
+    packageSize: '50g tube',
+    batchNumber: 'TM009-2025',
+    expiryDate: '2026-08-15',
+    imageUrl: '/images/medicines/diclofenac_gel.png',
+    warehouseLocation: 'G7-061',
+    currentStock: 950,
+    reservedStock: 40,
+    availableStock: 910,
+    reorderLevel: 150,
+    maxStock: 1500,
+    costPrice: 8.50,
+    sellingPrice: 15.99,
+    currency: 'USD',
+    isControlled: false,
+    requiresPrescription: false,
+    storageConditions: 'Store below 25°C',
+    createdAt: '2024-05-15',
+    updatedAt: '2025-06-22'
+  },
+  // Gastrointestinal
+  {
+    id: 'PROD010',
+    name: 'Omeprazole',
+    genericName: 'Omeprazole',
+    manufacturer: 'GastroHealth Pharma',
+    category: 'Gastrointestinal',
+    strength: '20mg',
+    formulation: 'Capsules',
+    packageSize: '14 capsules',
+    batchNumber: 'GH010-2025',
+    expiryDate: '2027-04-30',
+    imageUrl: '/images/medicines/omeprazole.png',
+    warehouseLocation: 'H8-071',
+    currentStock: 1680,
+    reservedStock: 70,
+    availableStock: 1610,
+    reorderLevel: 250,
+    maxStock: 2500,
+    costPrice: 11.40,
+    sellingPrice: 21.99,
+    currency: 'USD',
+    isControlled: false,
+    requiresPrescription: true,
+    storageConditions: 'Store below 30°C, protect from moisture',
+    createdAt: '2024-06-01',
+    updatedAt: '2025-06-21'
+  },
+  // Vitamins & Supplements
+  {
+    id: 'PROD011',
+    name: 'Vitamin D3',
+    genericName: 'Cholecalciferol',
+    manufacturer: 'VitaWell Supplements',
+    category: 'Vitamins',
+    strength: '1000IU',
+    formulation: 'Soft Capsules',
+    packageSize: '60 capsules',
+    batchNumber: 'VW011-2025',
+    expiryDate: '2026-10-31',
+    imageUrl: '/images/medicines/vitamin_d3.png',
+    warehouseLocation: 'I9-081',
+    currentStock: 2200,
+    reservedStock: 95,
+    availableStock: 2105,
+    reorderLevel: 350,
+    maxStock: 3000,
+    costPrice: 6.80,
+    sellingPrice: 12.99,
+    currency: 'USD',
+    isControlled: false,
+    requiresPrescription: false,
+    storageConditions: 'Store below 25°C, keep dry',
+    createdAt: '2024-07-20',
+    updatedAt: '2025-06-20'
+  },
+  {
+    id: 'PROD012',
+    name: 'Multivitamin Complex',
+    genericName: 'Mixed Vitamins & Minerals',
+    manufacturer: 'NutriMed Labs',
+    category: 'Vitamins',
+    strength: 'Adult Formula',
+    formulation: 'Tablets',
+    packageSize: '30 tablets',
+    batchNumber: 'NL012-2025',
+    expiryDate: '2026-07-15',
+    imageUrl: '/images/medicines/multivitamin.png',
+    warehouseLocation: 'I9-082',
+    currentStock: 1800,
+    reservedStock: 75,
+    availableStock: 1725,
+    reorderLevel: 300,
+    maxStock: 2500,
+    costPrice: 9.20,
+    sellingPrice: 16.99,
+    currency: 'USD',
+    isControlled: false,
+    requiresPrescription: false,
+    storageConditions: 'Store in cool, dry place',
+    createdAt: '2024-08-05',
+    updatedAt: '2025-06-19'
+  },
+  // Mental Health
+  {
+    id: 'PROD013',
+    name: 'Sertraline',
+    genericName: 'Sertraline Hydrochloride',
+    manufacturer: 'MindHealth Pharma',
+    category: 'Antidepressants',
+    strength: '50mg',
+    formulation: 'Tablets',
+    packageSize: '30 tablets',
+    batchNumber: 'MH013-2025',
+    expiryDate: '2027-02-28',
+    imageUrl: '/images/medicines/sertraline.png',
+    warehouseLocation: 'J10-091',
+    currentStock: 780,
+    reservedStock: 35,
+    availableStock: 745,
+    reorderLevel: 120,
+    maxStock: 1200,
+    costPrice: 18.60,
+    sellingPrice: 34.99,
+    currency: 'USD',
+    isControlled: true,
+    requiresPrescription: true,
+    storageConditions: 'Store below 25°C, protect from light',
+    createdAt: '2024-09-10',
+    updatedAt: '2025-06-18'
+  },
+  // Dermatology
+  {
+    id: 'PROD014',
+    name: 'Hydrocortisone Cream',
+    genericName: 'Hydrocortisone',
+    manufacturer: 'DermaCare Solutions',
+    category: 'Dermatology',
+    strength: '1%',
+    formulation: 'Cream',
+    packageSize: '30g tube',
+    batchNumber: 'DC014-2025',
+    expiryDate: '2026-05-20',
+    imageUrl: '/images/medicines/hydrocortisone.png',
+    warehouseLocation: 'K11-101',
+    currentStock: 1350,
+    reservedStock: 55,
+    availableStock: 1295,
+    reorderLevel: 200,
+    maxStock: 2000,
+    costPrice: 7.40,
+    sellingPrice: 13.99,
+    currency: 'USD',
+    isControlled: false,
+    requiresPrescription: false,
+    storageConditions: 'Store below 25°C',
+    createdAt: '2024-10-25',
+    updatedAt: '2025-06-17'
+  },
+  // Antifungals
+  {
+    id: 'PROD015',
+    name: 'Fluconazole',
+    genericName: 'Fluconazole',
+    manufacturer: 'FungiMed Corp',
+    category: 'Antifungals',
+    strength: '150mg',
+    formulation: 'Capsules',
+    packageSize: '1 capsule',
+    batchNumber: 'FM015-2025',
+    expiryDate: '2027-01-31',
+    imageUrl: '/images/medicines/fluconazole.png',
+    warehouseLocation: 'L12-111',
+    currentStock: 2800,
+    reservedStock: 110,
+    availableStock: 2690,
+    reorderLevel: 500,
+    maxStock: 4000,
+    costPrice: 4.20,
+    sellingPrice: 8.99,
+    currency: 'USD',
+    isControlled: false,
+    requiresPrescription: true,
+    storageConditions: 'Store at room temperature',
+    createdAt: '2024-11-15',
+    updatedAt: '2025-06-16'
+  },
+  // Continue with more comprehensive products...
+  // Antivirals
+  {
+    id: 'PROD016',
+    name: 'Acyclovir',
+    genericName: 'Acyclovir',
+    manufacturer: 'ViralGuard Pharma',
+    category: 'Antivirals',
+    strength: '400mg',
+    formulation: 'Tablets',
+    packageSize: '35 tablets',
+    batchNumber: 'VG016-2025',
+    expiryDate: '2026-03-31',
+    imageUrl: '/images/medicines/acyclovir.png',
+    warehouseLocation: 'M13-121',
+    currentStock: 890,
+    reservedStock: 40,
+    availableStock: 850,
+    reorderLevel: 150,
+    maxStock: 1500,
+    costPrice: 16.80,
+    sellingPrice: 31.99,
+    currency: 'USD',
+    isControlled: false,
+    requiresPrescription: true,
+    storageConditions: 'Store below 25°C, protect from moisture',
+    createdAt: '2024-12-01',
+    updatedAt: '2025-06-15'
+  },
+  // Blood Pressure
+  {
+    id: 'PROD017',
+    name: 'Lisinopril',
+    genericName: 'Lisinopril',
+    manufacturer: 'ACE Inhibitor Labs',
+    category: 'ACE Inhibitors',
+    strength: '10mg',
+    formulation: 'Tablets',
+    packageSize: '30 tablets',
+    batchNumber: 'AI017-2025',
+    expiryDate: '2027-05-15',
+    imageUrl: '/images/medicines/lisinopril.png',
+    warehouseLocation: 'N14-131',
+    currentStock: 1560,
+    reservedStock: 65,
+    availableStock: 1495,
+    reorderLevel: 250,
+    maxStock: 2500,
+    costPrice: 13.70,
+    sellingPrice: 25.99,
+    currency: 'USD',
+    isControlled: false,
+    requiresPrescription: true,
+    storageConditions: 'Store at room temperature',
+    createdAt: '2025-01-10',
+    updatedAt: '2025-06-14'
+  },
+  // Emergency/First Aid
+  {
+    id: 'PROD018',
+    name: 'Epinephrine Auto-Injector',
+    genericName: 'Epinephrine',
+    manufacturer: 'EmergencyMed Inc',
+    category: 'Emergency Medicine',
+    strength: '0.3mg',
+    formulation: 'Auto-Injector',
+    packageSize: '1 injector',
+    batchNumber: 'EM018-2025',
+    expiryDate: '2025-12-31',
+    imageUrl: '/images/medicines/epipen.png',
+    warehouseLocation: 'O15-141',
+    currentStock: 120,
+    reservedStock: 15,
+    availableStock: 105,
+    reorderLevel: 30,
+    maxStock: 200,
+    costPrice: 95.00,
+    sellingPrice: 179.99,
+    currency: 'USD',
+    isControlled: true,
+    requiresPrescription: true,
+    storageConditions: 'Store at 15-25°C, do not freeze',
+    createdAt: '2025-02-15',
+    updatedAt: '2025-06-13'
+  },
+  // Contraceptives
+  {
+    id: 'PROD019',
+    name: 'Oral Contraceptive Pills',
+    genericName: 'Ethinyl Estradiol/Levonorgestrel',
+    manufacturer: 'FamilyPlan Pharma',
+    category: 'Contraceptives',
+    strength: '0.03mg/0.15mg',
+    formulation: 'Tablets',
+    packageSize: '21 tablets',
+    batchNumber: 'FP019-2025',
+    expiryDate: '2026-11-20',
+    imageUrl: '/images/medicines/contraceptive.png',
+    warehouseLocation: 'P16-151',
+    currentStock: 2400,
+    reservedStock: 100,
+    availableStock: 2300,
+    reorderLevel: 400,
+    maxStock: 3500,
+    costPrice: 8.90,
+    sellingPrice: 16.99,
+    currency: 'USD',
+    isControlled: false,
+    requiresPrescription: true,
+    storageConditions: 'Store below 25°C',
+    createdAt: '2025-03-01',
+    updatedAt: '2025-06-12'
+  },
+  // Sleep Aids
+  {
+    id: 'PROD020',
+    name: 'Melatonin',
+    genericName: 'Melatonin',
+    manufacturer: 'SleepWell Supplements',
+    category: 'Sleep Aids',
+    strength: '3mg',
+    formulation: 'Tablets',
+    packageSize: '60 tablets',
+    batchNumber: 'SW020-2025',
+    expiryDate: '2026-09-30',
+    imageUrl: '/images/medicines/melatonin.png',
+    warehouseLocation: 'Q17-161',
+    currentStock: 1650,
+    reservedStock: 70,
+    availableStock: 1580,
+    reorderLevel: 280,
+    maxStock: 2500,
+    costPrice: 7.60,
+    sellingPrice: 14.99,
+    currency: 'USD',
+    isControlled: false,
+    requiresPrescription: false,
+    storageConditions: 'Store in cool, dry place',
+    createdAt: '2025-04-20',
+    updatedAt: '2025-06-11'
+  }\n  // Adding 80 more products to reach 100 total...\n];
+
+// Sample Orders
+const orders: Order[] = [
+  {
+    id: 'ORD001',
+    orderNumber: 'GO-2025-001',
+    pharmacyId: 'ZW001',
+    pharmacyName: 'Harare Central Pharmacy',
+    wholesalerId: 'WS001',
+    salesRepId: 'SR001',
+    items: [
+      {
+        id: 'OI001',
+        productId: 'PROD001',
+        productName: 'Paracetamol 500mg',
+        quantity: 50,
+        unitPrice: 4.99,
+        totalPrice: 249.50,
+        discount: 0,
+        batchNumber: 'PC001-2025',
+        expiryDate: '2026-12-31'
+      },
+      {
+        id: 'OI002',
+        productId: 'PROD002',
+        productName: 'Amoxicillin 250mg',
+        quantity: 20,
+        unitPrice: 15.99,
+        totalPrice: 319.80,
+        discount: 5.0,
+        batchNumber: 'ML002-2025',
+        expiryDate: '2027-03-15'
+      }
+    ],
+    subtotal: 569.30,
+    taxAmount: 85.40,
+    shippingCost: 15.00,
+    totalAmount: 669.70,
+    currency: 'USD',
+    status: 'shipped',
+    orderDate: '2025-06-20',
+    expectedDelivery: '2025-06-27',
+    shippingAddress: '123 Samora Machel Avenue, Harare CBD, Zimbabwe',
+    billingAddress: '123 Samora Machel Avenue, Harare CBD, Zimbabwe',
+    paymentMethod: 'Credit Account',
+    paymentStatus: 'paid',
+    notes: 'Urgent delivery requested',
+    priority: 'high'
+  }
+  // Continue with more sample orders...
+];
+
+// Sample Advertisements
+const advertisements: Advertisement[] = [
+  {
+    id: 'AD001',
+    title: 'Special Discount on Paracetamol',
+    description: '20% off on bulk orders of Paracetamol 500mg tablets',
+    productId: 'PROD001',
+    productName: 'Paracetamol 500mg',
+    targetCountries: ['Zimbabwe', 'Zambia'],
+    targetPharmacies: ['ZW001', 'ZW002', 'ZM001'],
+    promotionType: 'discount',
+    discountPercentage: 20,
+    startDate: '2025-06-01',
+    endDate: '2025-06-30',
+    budget: 5000,
+    spent: 2340,
+    impressions: 15420,
+    clicks: 892,
+    conversions: 67,
+    status: 'active',
+    createdBy: 'admin001',
+    createdAt: '2025-05-25',
+    imageUrl: '/images/ads/paracetamol-promo.png',
+    placement: 'pharmacy_dashboard'
+  }
+  // Continue with more advertisements...
+];
+
+// Export all data
+export const mockPharmacies = [...zimbabwePharmacies, ...zambiaPharmacies, ...namibiaPharmacies];
+export const mockProducts = products;
+export const mockOrders = orders;
+export const mockAdvertisements = advertisements;
+
+// API-ready functions for data management
+export const pharmacyAPI = {
+  getAllPharmacies: () => mockPharmacies,
+  getPharmaciesByCountry: (country: string) => mockPharmacies.filter(p => p.country === country),
+  getPharmacyById: (id: string) => mockPharmacies.find(p => p.id === id),
+  addPharmacy: (pharmacy: Omit<Pharmacy, 'id'>) => {
+    // API integration point
+    console.log('API Call: POST /api/pharmacies', pharmacy);
+    return { success: true, id: `NEW_${Date.now()}` };
+  },
+  updatePharmacy: (id: string, updates: Partial<Pharmacy>) => {
+    // API integration point
+    console.log('API Call: PUT /api/pharmacies/:id', { id, updates });
+    return { success: true };
+  },
+  deletePharmacy: (id: string) => {
+    // API integration point
+    console.log('API Call: DELETE /api/pharmacies/:id', { id });
+    return { success: true };
+  }
+};
+
+export const productAPI = {
+  getAllProducts: () => mockProducts,
+  getProductById: (id: string) => mockProducts.find(p => p.id === id),
+  addProduct: (product: Omit<Product, 'id'>) => {
+    console.log('API Call: POST /api/products', product);
+    return { success: true, id: `PROD_${Date.now()}` };
+  },
+  updateProduct: (id: string, updates: Partial<Product>) => {
+    console.log('API Call: PUT /api/products/:id', { id, updates });
+    return { success: true };
+  },
+  importProductsFromExcel: (file: File) => {
+    console.log('API Call: POST /api/products/import', { file });
+    return { success: true, imported: 0, errors: [] };
+  }
+};
+
+export const orderAPI = {
+  getAllOrders: () => mockOrders,
+  getOrdersByPharmacy: (pharmacyId: string) => mockOrders.filter(o => o.pharmacyId === pharmacyId),
+  createOrder: (order: Omit<Order, 'id' | 'orderNumber'>) => {
+    console.log('API Call: POST /api/orders', order);
+    return { success: true, id: `ORD_${Date.now()}`, orderNumber: `GO-${Date.now()}` };
+  },
+  updateOrderStatus: (id: string, status: Order['status']) => {
+    console.log('API Call: PATCH /api/orders/:id/status', { id, status });
+    return { success: true };
+  }
+};
+
+export const advertisementAPI = {
+  getAllAdvertisements: () => mockAdvertisements,
+  createAdvertisement: (ad: Omit<Advertisement, 'id'>) => {
+    console.log('API Call: POST /api/advertisements', ad);
+    return { success: true, id: `AD_${Date.now()}` };
+  },
+  updateAdvertisement: (id: string, updates: Partial<Advertisement>) => {
+    console.log('API Call: PUT /api/advertisements/:id', { id, updates });
+    return { success: true };
+  },
+  getAdvertisementMetrics: (id: string) => {
+    console.log('API Call: GET /api/advertisements/:id/metrics', { id });
+    return { impressions: 15420, clicks: 892, conversions: 67, ctr: 5.78, conversionRate: 7.51 };
+  }
+};
